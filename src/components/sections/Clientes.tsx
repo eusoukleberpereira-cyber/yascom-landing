@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import atracaoRh from "@/assets/clientes/atracao-rh.png";
 import caixasElegance from "@/assets/clientes/caixas-elegance.png";
+import clinicaNova from "@/assets/clientes/clinica-nova.webp";
 import majorFinanceira from "@/assets/clientes/major-financeira.png";
 import papelariaGiga from "@/assets/clientes/papelaria-giga.png";
 import ruteZachara from "@/assets/clientes/rute-zachara.png";
@@ -24,6 +25,7 @@ const CLIENTES: Cliente[] = [
   { nome: "Atração RH", logo: atracaoRh, clara: true },
   { nome: "Caixas Elegance", logo: caixasElegance },
   { nome: "Viamel Tupi Distribuidora", logo: viamelTupi },
+  { nome: "Clínica Nova", logo: clinicaNova },
 ];
 
 // Equilíbrio óptico: todas as logos ocupam a mesma ÁREA visual, em vez da mesma altura.
@@ -97,22 +99,26 @@ export function Clientes() {
       </div>
 
       <style>{`
-        .clientes { --logo-escala: 0.78; }
+        .clientes { --logo-escala: 0.78; --colunas: 2; --gap-col: 24px; }
+        /* Flex com quebra de linha: a última fileira incompleta fica centralizada */
         .clientes-grid {
           list-style: none;
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 32px 24px;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
           align-items: center;
-          justify-items: center;
+          gap: 32px var(--gap-col);
           max-width: 1080px;
           margin: 0 auto;
         }
-        .clientes-item { display: flex; align-items: center; justify-content: center; min-height: 56px; }
+        .clientes-item {
+          flex: 0 0 calc((100% - (var(--colunas) - 1) * var(--gap-col)) / var(--colunas));
+          display: flex; align-items: center; justify-content: center; min-height: 56px;
+        }
         .clientes-logo { display: block; }
         @media (min-width: 768px) {
-          .clientes { --logo-escala: 0.85; }
-          .clientes-grid { grid-template-columns: repeat(5, 1fr); gap: 40px 32px; }
+          .clientes { --logo-escala: 0.85; --colunas: 5; --gap-col: 32px; }
+          .clientes-grid { row-gap: 40px; }
           .clientes-item { min-height: 72px; }
         }
         @media (min-width: 1024px) {
