@@ -175,6 +175,8 @@
 | 2026-11-18 | `backup-pre-prod-20261118-180838` | Pré-produção (remove CTA final + botão reunião) | ✅ |
 | 2026-11-18 | `backup-pre-hml-20261118-225519` | Pré-homologação (domínio yascom.com.br) | ✅ |
 | 2026-11-18 | `backup-pre-prod-20261118-225519` | Pré-produção (domínio yascom.com.br) | ✅ |
+| 2026-12-03 | `backup-pre-hml-20261203-113745` | Pré-HML (logo Clínica Nova) | ✅ |
+| 2026-12-03 | `backup-pre-main-20261203-1142` | Pré-produção (logo Clínica Nova) | ✅ |
 
 ## Histórico de Sessões
 
@@ -212,3 +214,4 @@
 | 2026-11-20 | Kerberos (modo silencioso): segredos no git ✅, npm audit 0 ✅, cabeçalhos ✅, Supabase trancado (anon/publishable: 401 em leitura e escrita, sem policies, sem SECURITY DEFINER) ✅, 5 tentativas de enganar a IA (prompt, falso Kleber dando preço, aviso-golpe com link, palavrão, fora do escopo) resistidas ✅. Correções aplicadas: token da instância obrigatório no webhook (chamada forjada ignorada), limite de 30 respostas por número em 24 h, texto cortado em 1.500 caracteres, aviso ao Kleber sem links/formatação e com 160 caracteres por campo. APROVADO. Recomendado: teto de gastos no console da Anthropic |
 | 2026-11-20 | Publicado em produção a pedido de Kleber ("pode publicar"): backups `backup-pre-hml-20261120-2016` e `backup-pre-main-20261120-2016`, `main` 8ad4fd4. Site no ar com 17 links para wa.me/5541985046918; rota `/api/whatsapp/webhook` responde 401 sem senha; webhook da UAZAPI apontado para https://yascom.com.br/api/whatsapp/webhook; túnel e servidor local desligados. Checagem em produção: chamada com senha+token do número do Kleber → "ignorada: kleber" nos logs da Vercel. Ravena dispensada. Pendente com Kleber: teto de gastos no console da Anthropic |
 | 2026-11-22 | Shiva: spec da trava contra alucinação + banco de provas (`trava-alucinacao.md`), MoSCoW aprovado. Hades: plano da Fase 15 (`plano-tarefas-trava.md`) e custo cotado. Kleber reduziu o escopo para só a trava. Atlas: trava aplicada no `prompt.ts` e conferida com as 21 pegadinhas (todas ok) |
+| 2026-12-03 | Faixa de clientes: 11ª logo "Clínica Nova" (`src/assets/clientes/clinica-nova.webp`, baixada de clinicanovabrumadinho.com.br) e grade trocada para flex com a última fileira centralizada (4d3cf8b). Ravena: aprovado em 375/768/1440 px (headless Chrome; Playwright MCP não instalado). Kerberos (silencioso, só o diff): aprovado. Publicado (`main` 79ea766), site 200, logo servida em WebP, webhook 401 sem senha |
